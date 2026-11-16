@@ -1,12 +1,15 @@
 import math
+import sys
 import numpy as np
 from numba import njit
 from scipy.ndimage import gaussian_filter
 from copy import deepcopy
 # from bisect import bisect_left
 
+_NUMBA_CACHE = not getattr(sys, "frozen", False)
+
 # Make a python code from this C code
-@njit(fastmath=True, cache=True)
+@njit(fastmath=True, cache=_NUMBA_CACHE)
 def fastnearest(array, target):
     """
     In a sorted array, quickly find the position of the element closest to the target.
@@ -81,7 +84,7 @@ def fastwithin_abstol(array, target, tol):
 
     return result
 
-@njit(fastmath=True, cache=True)
+@njit(fastmath=True, cache=_NUMBA_CACHE)
 def fastwithin_abstol_withnearest(array, target, tol):
     result = []
 

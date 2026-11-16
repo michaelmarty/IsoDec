@@ -19,6 +19,8 @@ from copy import deepcopy
 from .fwhm import fast_fwhm, ndis_std, intensity_decon
 from .config import IsoDecConfig
 
+_NUMBA_CACHE = not getattr(sys, "frozen", False)
+
 
 class MatchedCollection:
     """
@@ -674,7 +676,7 @@ class MatchedPeak:
     def __str__(self):
         return f"MatchedPeak: mz={self.mz}, z={self.z}, monoiso={self.monoiso}"
 
-@njit(fastmath=True, cache=True)
+@njit(fastmath=True, cache=_NUMBA_CACHE)
 def within_ppm_plus_mm(mass1, mass2, ppm_tol=20, max_mm=1, mass_diff_c=1.0033):
     for mm in range(-max_mm, max_mm + 1):
         adjusted_mass2 = mass2 + mm * mass_diff_c
@@ -682,7 +684,7 @@ def within_ppm_plus_mm(mass1, mass2, ppm_tol=20, max_mm=1, mass_diff_c=1.0033):
             return True
     return False
 
-@njit(fastmath=True, cache=True)
+@njit(fastmath=True, cache=_NUMBA_CACHE)
 def merge_massdist(massdist: np.ndarray, decon_centroids: np.ndarray, matchtol: float):
     max_intensity = 0.0
     diff_at_max = 0.0
@@ -703,7 +705,7 @@ def merge_massdist(massdist: np.ndarray, decon_centroids: np.ndarray, matchtol: 
     return massdist
 
 
-@njit(fastmath=True, cache=True)
+@njit(fastmath=True, cache=_NUMBA_CACHE)
 def merge_decon_centroids(centroids, ppm_tol=10):
     if centroids is None or len(centroids) == 0:
         return None
@@ -740,7 +742,7 @@ def merge_decon_centroids(centroids, ppm_tol=10):
     merged[m_idx, 1] = current_intensity
     return merged[:m_idx+1]
 
-@njit(fastmath=True, cache=True)
+@njit(fastmath=True, cache=_NUMBA_CACHE)
 def isodist_match(isodists1, isodist2, css_threshold=0.7, ppm_tol=20):
     if isodists1 is None or isodist2 is None:
         return False
@@ -1157,7 +1159,7 @@ def get_estimated_monoiso(peakmass):
     most_intense_iso = (int)(0.0006 * peakmass + 0.4074)
     return peakmass - (most_intense_iso * 1.0033)
 
-@njit(fastmath=True, cache=True)
+@njit(fastmath=True, cache=_NUMBA_CACHE)
 def calc_css_from_data(centroids, isodist, ppm_tol=5):
     """
     Check if the data matches the isotopic distribution.
