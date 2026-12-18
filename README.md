@@ -17,7 +17,7 @@ including Windows ARM64 and Apple silicon. Native builds are also tested on
 ARM64 Linux; the Windows ARM64 wheel is tested with Python 3.14. Compatible
 wheels include the native IsoDec and IsoGen libraries. A source build requires
 CMake 3.22.1 or newer, a C/C++ compiler, FFTW, and an initialized IsoGen
-submodule. IsoDec pins IsoGen and the `pyisogen` package to version 1.1.4:
+submodule. IsoDec pins the `pyisogen` package to version 1.1.4:
 
 ```shell
 git clone --recurse-submodules https://github.com/michaelmarty/IsoDec.git
@@ -109,6 +109,13 @@ runtime notices. When using IsoDec, please cite Pavek et al.,
 provided in [CITATION.cff](CITATION.cff).
 
 ## Changelog
+
+### 2.0.7
+
+- Dropped support for Intel (x86_64) Macs. Homebrew no longer provides prebuilt
+  packages for Intel Macs, and GitHub is retiring its Intel Mac build machines.
+  Releases now include macOS wheels for Apple Silicon only, and macOS testing
+  runs only on Apple Silicon.
 
 ### 2.0.6
 

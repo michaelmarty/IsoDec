@@ -41,7 +41,7 @@ Current acceptance evidence:
    batch-capable wheel without a replacement source build. See
    [PyIsoGen on PyPI](https://pypi.org/project/pyisogen/).
 2. **Finish installed-wheel acceptance on the supported platform matrix.**
-   Validate Windows x64/ARM64, macOS Intel/Apple silicon, and repaired Linux
+   Validate Windows x64/ARM64, macOS Apple silicon, and repaired Linux
    x86_64/ARM64 wheels using the released dependency. Include native loading,
    frozen ETD output, normal processing, multi-scan/export parity, and CTest.
    Require the fragment-match and grouping entry points in release tests:

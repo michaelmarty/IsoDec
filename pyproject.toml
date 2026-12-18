@@ -33,8 +33,7 @@ classifiers = [
 ]
 dependencies = [
     "matplotlib>=3.7",
-    "numba>=0.57,<0.62; sys_platform == 'darwin' and platform_machine == 'x86_64'",
-    "numba>=0.57; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "numba>=0.57",
     "numpy>=1.23",
     "pandas>=2.0",
     "pyisogen==1.1.4",
